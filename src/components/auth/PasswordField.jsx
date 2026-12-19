@@ -1,5 +1,3 @@
-import AppIcon from './AppIcon.jsx'
-
 export default function PasswordField({ label, value, onChange, visible, onToggle, autoComplete, placeholder }) {
   return (
     <label>{label}

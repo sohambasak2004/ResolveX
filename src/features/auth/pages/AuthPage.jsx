@@ -10,6 +10,13 @@ import '../../../styles/auth.css'
 
 const emptyForm = { fullName: '', email: '', password: '', confirmPassword: '' }
 
+function getRoleHome(role) {
+  const normalized = String(role || 'CUSTOMER').toUpperCase()
+  if (normalized === 'ADMIN') return '/admin/dashboard'
+  if (normalized === 'SUPPORT_AGENT') return '/agent/dashboard'
+  return '/customer/dashboard'
+}
+
 export default function AuthPage() {
   const [mode, setMode] = useState(location.pathname.includes('signup') || location.pathname.includes('register') ? 'signup' : 'login')
   const [form, setForm] = useState(emptyForm)
@@ -49,7 +56,7 @@ export default function AuthPage() {
         try {
           const session = await loginUser({ email: form.email.trim(), password: form.password })
           saveSession(session, remember)
-          window.location.assign('/dashboard')
+          window.location.assign(getRoleHome(session.user?.role || session.data?.user?.role || session.role || session.data?.role))
         } catch {
           switchMode('login')
           setError('Your account was created, but automatic sign-in failed. Please sign in.')
@@ -59,7 +66,7 @@ export default function AuthPage() {
 
       const session = await loginUser({ email: form.email.trim(), password: form.password })
       saveSession(session, remember)
-      window.location.assign('/dashboard')
+      window.location.assign(getRoleHome(session.user?.role || session.data?.user?.role || session.role || session.data?.role))
     } catch (submitError) {
       setError(submitError.message)
     } finally {

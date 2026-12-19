@@ -16,8 +16,9 @@ export default function useRequireSession() {
     getCurrentUser(token)
       .then(user => {
         if (!active) return
-        saveUser(user)
-        setState({ user, loading: false, error: '' })
+        const currentUser = user?.user || user?.data?.user || user?.data || user
+        saveUser(currentUser)
+        setState({ user: currentUser, loading: false, error: '' })
       })
       .catch(error => {
         if (!active) return
